@@ -47,6 +47,25 @@ Additional connections to external resources were observed, including communicat
 
 ## Process Analysis and System Enumeration
 I examined the process structure of the system to understand how the implant integrated with the operating environment. The process tree revealed various Windows system processes, including services.exe with multiple child processes.
-The QUICK_GRASSHOPPER.exe process was identified within the msedge.exe process hierarchy, suggesting potential process injection or masquerading techniques to evade detection. The process was running with PID 3420 and consuming approximately 32.19% CPU resources.
-This analysis provided insights into the implant's execution context and potential persistence mechanisms, which would be valuable for detection and remediation efforts.
+The smartscreen.exe highlighted in red showcases what a potential attacker might see when trying to identify any defenses that might defend against their attacks or malware. The QUICK_GRASSHOPPER.exe process was identified within the msedge.exe process hierarchy, suggesting potential process injection or masquerading techniques to evade detection. The process was running with PID 3420 and consuming approximately 32.19% CPU resources. We can also see by looking at the network activity some suspicious activity. Additionally, using VirusTotal, we can also see that, since we made a brand new malware on the attacker end, it is not a recognized malware in their system. This is an important lesson for SOC analysts because, although it may not be found, that doesn't necessarily mean it is not malicious.  
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image25.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image42.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image20.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image2.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image19.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image6.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image51.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image17.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image37.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image30.png)
+
+## Malicious Activity Simulation
+To understand the implant's capabilities, I observed several actions that simulated malicious activities:
+
+Command Execution: Remote commands were executed through the implant, demonstrating its ability to control the system.
+Credential Access Attempt: The command vssadmin delete shadows /all was executed, which is a common technique used by attackers to delete Volume Shadow Copies that might contain backup credentials or allow for system recovery.
+LSASS Access: The command execute runll32.exe C:\\Windows\\System32\\comsvcs.dll, MiniDump 636 C:\\Windows\\Temp\\lsass.dmp full was used to attempt credential dumping from the LSASS process.
+
+These activities represent typical post-exploitation actions that threat actors might perform after gaining access to a system.
+
 
