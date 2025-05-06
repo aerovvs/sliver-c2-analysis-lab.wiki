@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This Wiki documents my analysis of the Sliver command and control (C2) framework, an open-source adversary emulation platform developed by BishopFox. The Sliver framework is used by both red teams for legitimate security testing and by threat actors for malicious purposes.
+This wiki documents my analysis of the Sliver command and control (C2) framework, an open-source adversary emulation platform developed by BishopFox. The Sliver framework is used by both red teams for legitimate security testing and by threat actors for malicious purposes.
 
 This lab was conducted in a controlled environment to analyze the behavior, capabilities, and detection methods for this C2 framework.
 
