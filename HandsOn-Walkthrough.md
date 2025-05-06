@@ -48,6 +48,7 @@ Additional connections to external resources were observed, including communicat
 ## Process Analysis and System Enumeration
 I examined the process structure of the system to understand how the implant integrated with the operating environment. The process tree revealed various Windows system processes, including services.exe with multiple child processes.
 The smartscreen.exe highlighted in red showcases what a potential attacker might see when trying to identify any defenses that might defend against their attacks or malware. The QUICK_GRASSHOPPER.exe process was identified within the msedge.exe process hierarchy, suggesting potential process injection or masquerading techniques to evade detection. The process was running with PID 3420 and consuming approximately 32.19% CPU resources. We can also see by looking at the network activity some suspicious activity. Additionally, using VirusTotal, we can also see that, since we made a brand new malware on the attacker end, it is not a recognized malware in their system. This is an important lesson for SOC analysts because, although it may not be found, that doesn't necessarily mean it is not malicious.  
+
 ![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image25.png)
 ![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image42.png)
 ![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image20.png)
@@ -68,4 +69,59 @@ LSASS Access: The command execute runll32.exe C:\\Windows\\System32\\comsvcs.dll
 
 These activities represent typical post-exploitation actions that threat actors might perform after gaining access to a system.
 
+## Detection Engineering
+Based on the observed behaviors, I implemented several detection strategies in LimaCharlie:
 
+YARA Rules: I created and implemented YARA rules specifically designed to detect the Sliver implant. These included:
+
+sliver_github_file_paths_function_names - A rule created by NCSC UK to detect specific strings and function names associated with Sliver
+sliver_strings - A simpler rule focusing on obvious string patterns like "/sliver/" and "sliverpb"
+
+
+Behavior-Based Detection:
+
+LSASS Access Monitoring: Rules to detect attempts to access the LSASS process memory
+VSS Deletion Detection: A rule named "vss_deletion_kill.it" to identify attempts to delete Volume Shadow Copies
+Process Execution Monitoring: Rules to detect suspicious processes launched from unusual locations like the Downloads directory
+
+These detection mechanisms provided comprehensive coverage for identifying the Sliver implant and its activities, demonstrating effective security monitoring practices.
+
+## Testing and Verification
+To verify the effectiveness of the detection rules, I monitored the system for alerts triggered by the implant's activities. The LimaCharlie platform successfully detected several suspicious behaviors:
+
+YARA Detection in Memory: The YARA rules successfully identified the Sliver patterns in the running process memory.
+VSS Deletion Detection: The attempt to delete Volume Shadow Copies was detected by the custom rule.
+Execution from Downloads: The execution of the implant from the Downloads directory was flagged as suspicious.
+LSASS Access: Attempts to access the LSASS process were detected and alerted.
+
+These detections confirmed that the implemented rules were effective in identifying the various stages of the attack, from initial execution to post-exploitation activities.
+
+## Conclusion
+This comprehensive analysis of the Sliver C2 framework provided valuable hands-on experience in several critical cybersecurity domains:
+
+Malware Analysis: Understanding the behavior and capabilities of a sophisticated command and control framework.
+Detection Engineering: Creating effective detection rules using YARA and behavior-based monitoring.
+Network Analysis: Identifying suspicious communication patterns characteristic of C2 beaconing.
+Incident Response: Documenting indicators of compromise and malicious activities.
+
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image53.jpg)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image7.jpg)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image33.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image40.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image43.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image46.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image28.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image11.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image29.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image31.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image50.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image36.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image47.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image4.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image27.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image32.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image35.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image39.png)
+[Gist #1](https://gist.githubusercontent.com/ecapuano/2c59ff1ea354f1aae905d6e12dc8e25b/raw/831d7b7b6c748f05123c6ac1a5144490985a7fe6/sliver.yara)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image24.png)
+[Gist #2](https://gist.githubusercontent.com/ecapuano/f40d5a99d19500538984bd88996cfe68/raw/12587427383def9586580647de13b4a89b9d4130/sliver%5Fbroad.yara)
