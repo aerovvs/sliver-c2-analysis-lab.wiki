@@ -26,7 +26,6 @@ The operator demonstrated the ability to execute various system commands includi
 ### Privilege Escalation
 The implant operated with SYSTEM privileges, as evidenced by the token information displayed in the "info" command output. This indicates successful privilege escalation or direct execution with elevated privileges.
 
-![Privilege Information](../screenshots/3-privilege-escalation.png)
 
 ### Process and System Enumeration
 Multiple enumeration commands were executed to gather intelligence about the compromised system:
