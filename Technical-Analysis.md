@@ -4,7 +4,6 @@
 
 The lab begins with the installation of a Sliver sensor on a Windows endpoint. Based on the screenshots, the executable "QUICK_GRASSHOPPER.exe" was identified as the Sliver implant. When executed, it initiated a beacon to the C2 server at IP address 10.0.29.82.
 
-![Sliver Installation Process](../screenshots/1-sliver-installation.png)
 
 The initial execution of the implant was flagged in the LimaCharlie EDR platform, showing:
 - Process ID: 3420
@@ -23,7 +22,6 @@ The operator demonstrated the ability to execute various system commands includi
 - `netstat` - to enumerate network connections
 - `ps` - to list running processes
 
-![Command Execution](../screenshots/2-command-execution.png)
 
 ### Privilege Escalation
 The implant operated with SYSTEM privileges, as evidenced by the token information displayed in the "info" command output. This indicates successful privilege escalation or direct execution with elevated privileges.
@@ -37,7 +35,6 @@ Multiple enumeration commands were executed to gather intelligence about the com
 - File system enumeration
 - System information gathering
 
-![System Enumeration](../screenshots/4-system-enumeration.png)
 
 ### Session Information
 The detailed session information reveals:
@@ -57,8 +54,6 @@ The operator attempted to access credential information using shadow copy manipu
 - Attempted to leverage Windows authentication mechanisms for credential dumping
 - Used Sliver's built-in process control to interact with LSASS (Local Security Authority Subsystem Service)
 
-![Credential Access](../screenshots/5-credential-access.png)
-
 ## Memory Analysis
 
 The memory inspection revealed:
@@ -66,8 +61,6 @@ The memory inspection revealed:
 - 47MB of private memory usage
 - 46.6KB working set
 - Running as PID 3420
-
-![Memory Analysis](../screenshots/6-memory-analysis.png)
 
 ## Conclusions
 
