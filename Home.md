@@ -24,7 +24,7 @@ This lab demonstrates:
 
 ## Lab Documentation
 
-This Wiki contains detailed analysis across the following sections:
+This wiki contains detailed analysis across the following sections:
 
 1. [Technical Analysis](./Technical-Analysis) - Detailed analysis of the Sliver implant
 2. [Network Analysis](./Network-Analysis) - Analysis of C2 communications
