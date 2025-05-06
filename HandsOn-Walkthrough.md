@@ -122,6 +122,24 @@ Incident Response: Documenting indicators of compromise and malicious activities
 ![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image32.png)
 ![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image35.png)
 ![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image39.png)
+
 [Gist #1](https://gist.githubusercontent.com/ecapuano/2c59ff1ea354f1aae905d6e12dc8e25b/raw/831d7b7b6c748f05123c6ac1a5144490985a7fe6/sliver.yara)
+
 ![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image24.png)
+
 [Gist #2](https://gist.githubusercontent.com/ecapuano/f40d5a99d19500538984bd88996cfe68/raw/12587427383def9586580647de13b4a89b9d4130/sliver%5Fbroad.yara)
+
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image22.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image21.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image38.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image3.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image54.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image52.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image12.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image14.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image23.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image41.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image45.png)
+
+
+
