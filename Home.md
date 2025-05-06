@@ -31,6 +31,7 @@ This Wiki contains detailed analysis across the following sections:
 3. [Detection Strategy](./Detection-Strategy) - YARA rules and detection methods
 4. [IOCs](./IOCs) - Indicators of Compromise
 5. [Remediation Guide](./Remediation-Guide) - Response procedures
+6. [Hands-on Walkthrough](./HandsOn-Walkthrough) - Personal walkthrough
 
 ## Skills Demonstrated
 
