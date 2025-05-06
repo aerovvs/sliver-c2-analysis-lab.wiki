@@ -21,5 +21,32 @@ I examined the framework's status and update information, noting that it was run
 After preparing the environment, I obtained the Sliver implant executable named "QUICK_GRASSHOPPER.exe" through a browser download. The browser displayed security warnings about the file, indicating it wasn't commonly downloaded - a typical behavior for potential malware.
 Upon successful download, I executed the implant, which established a connection to its command and control server. The Sliver framework console displayed information about the newly established session, including a unique session ID and connection details.
 
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image15.jpg)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image16.jpg)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image18.jpg)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image5.jpg)
 
+## Session Information, System Reconnaissance, and Network Communications Analysis
+Once the connection was established, I examined the session details through the Sliver console. The session information revealed that the implant was operating on a Windows Server 2016 system (build 20348) with x86_64 architecture. The implant had connected from hostname EC2AMAZ-2BUU2T2 to the C2 server at 10.0.29.82.
+I used various commands to gather system information, including:
+
+info - Retrieved detailed session information
+whoami - Confirmed the implant was running as "NT AUTHORITY\SYSTEM"
+pwd - Determined the current working directory (C:\Users\Administrator\Downloads)
+
+The high-privilege context (SYSTEM) indicated that the implant had obtained administrative access to the target system, allowing for unrestricted operations.
+
+To understand the implant's communication patterns, I executed the netstat command to examine active network connections. The output revealed multiple TCP connections between the compromised system and the C2 server at 10.0.29.82, primarily using port 80.
+The connections displayed various states, with many in TIME_WAIT status, indicating frequent communication attempts. This pattern is characteristic of C2 beaconing behavior, where the implant regularly checks in with its control server for new commands.
+Additional connections to external resources were observed, including communications with googleusercontent.com and other destinations, which could indicate attempts to blend the malicious traffic with legitimate web browsing activities.
+
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image1.jpg)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image10.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image9.png)
+![](https://github.com/aerovvs/sliver-c2-analysis-lab/blob/main/screenshots/image26.png)
+
+## Process Analysis and System Enumeration
+I examined the process structure of the system to understand how the implant integrated with the operating environment. The process tree revealed various Windows system processes, including services.exe with multiple child processes.
+The QUICK_GRASSHOPPER.exe process was identified within the msedge.exe process hierarchy, suggesting potential process injection or masquerading techniques to evade detection. The process was running with PID 3420 and consuming approximately 32.19% CPU resources.
+This analysis provided insights into the implant's execution context and potential persistence mechanisms, which would be valuable for detection and remediation efforts.
 
